@@ -8,6 +8,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.superphred.Constants;
 import com.superphred.entities.Doughnut;
 import com.superphred.entities.Entity;
+import com.superphred.entities.Fire;
 import com.superphred.entities.Gear;
 import com.superphred.types.Tile;
 
@@ -76,6 +77,9 @@ public class Level {
                     }
                     case DOUGHNUT_SPAWN -> {
                         entities.add(new Doughnut(new Vector2(x, y)));
+                    }
+                    case FIRE_SPAWN -> {
+                        entities.add(new Fire(new Vector2(x, y)));
                     }
                     default -> {}
                 }

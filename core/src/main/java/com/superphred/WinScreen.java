@@ -28,7 +28,8 @@ public class WinScreen implements Screen {
         int levelNum = Gdx.files.internal("level_order.txt").readString().split("\\R").length;
         
         if (this.game.currentLevel + 1 > levelNum) {
-            game.font.draw(game.batch, "You completed the game!", 1, 2.0f);
+            game.font.draw(game.batch, "You completed the game!", 1, 2.5f);
+            game.font.draw(game.batch, "Total Safety Violations: " + game.totalViolations, 1, 2.0f);
             game.font.draw(game.batch, "Good job.", 1, 1.5f);
             game.font.draw(game.batch, "Click to crash the game.", 1, 1.0f);
             game.batch.end();

@@ -147,6 +147,7 @@ public class GameScreen implements Screen {
 
     public void win() {
         game.currentLevel += 1;
+        game.totalViolations += deathCount;
         game.setScreen(new WinScreen(game));
         dispose();
     }

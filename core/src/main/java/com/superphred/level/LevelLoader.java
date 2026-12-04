@@ -40,6 +40,7 @@ public class LevelLoader {
                     case 'p' -> Tile.PLAYER_SPAWN;
                     case 'g' -> Tile.GEAR_SPAWN;
                     case 'd' -> Tile.DOUGHNUT_SPAWN;
+                    case 'f' -> Tile.FIRE_SPAWN; 
                     default -> throw new IllegalArgumentException(
                         "Unknown tile: " + lines[y].charAt(x)
                     );

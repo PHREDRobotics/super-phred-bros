@@ -12,6 +12,7 @@ public class SuperPhred extends Game {
     public Viewport viewport;
     public BitmapFont font;
     public int currentLevel = 0;
+    public int totalViolations = 0;
 
     @Override
     public void create() { 
