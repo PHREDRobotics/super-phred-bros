@@ -36,16 +36,13 @@ public class LevelLoader {
                     case '|' -> Tile.BORDER;
                     case '#' -> Tile.STONE;
                     case '%' -> Tile.DIRT;
-                    case 'c' -> Tile.CLOUD;
+                    case 'c' -> Tile.CLOUD_SPAWN;
                     case 'G' -> Tile.GRASS;
                     case 'p' -> Tile.PLAYER_SPAWN;
                     case 'g' -> Tile.GEAR_SPAWN;
                     case 'd' -> Tile.DOUGHNUT_SPAWN;
-<<<<<<< HEAD
                     case '@' -> Tile.DONUT_SPAWN;
-=======
                     case 'f' -> Tile.FIRE_SPAWN; 
->>>>>>> 4361952a0bac8b9797ccd4de26ec3d87052a920c
                     default -> throw new IllegalArgumentException(
                         "Unknown tile: " + lines[y].charAt(x)
                     );
