@@ -12,18 +12,19 @@ public class SuperPhred extends Game {
     public Viewport viewport;
     public BitmapFont font;
     public int currentLevel = 0;
+    public int totalViolations = 0;
 
     @Override
     public void create() { 
         batch = new SpriteBatch();
         viewport = new FitViewport(16, 9);
         font = new BitmapFont();
-        
+
         font.setUseIntegerPositions(false);
         font.getData().setScale(viewport.getWorldHeight() / Gdx.graphics.getHeight());
         this.setScreen(new MenuScreen(this));
     }
-
+    
     @Override
     public void render() {
         super.render();

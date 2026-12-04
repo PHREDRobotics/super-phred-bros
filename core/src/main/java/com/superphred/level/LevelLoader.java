@@ -3,6 +3,7 @@ package com.superphred.level;
 import java.util.Optional;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.files.FileHandle;
 import com.superphred.types.Tile;
 
@@ -40,7 +41,11 @@ public class LevelLoader {
                     case 'p' -> Tile.PLAYER_SPAWN;
                     case 'g' -> Tile.GEAR_SPAWN;
                     case 'd' -> Tile.DOUGHNUT_SPAWN;
+<<<<<<< HEAD
                     case '@' -> Tile.DONUT_SPAWN;
+=======
+                    case 'f' -> Tile.FIRE_SPAWN; 
+>>>>>>> 4361952a0bac8b9797ccd4de26ec3d87052a920c
                     default -> throw new IllegalArgumentException(
                         "Unknown tile: " + lines[y].charAt(x)
                     );
