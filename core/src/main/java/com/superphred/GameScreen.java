@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.superphred.entities.Cloud;
 import com.superphred.entities.Doughnut;
 import com.superphred.entities.Entity;
 import com.superphred.entities.Player;
@@ -107,7 +108,7 @@ public class GameScreen implements Screen {
         for (Entity entity : collisionHandler.doEntityCollisions(player, entities, level)) {
             if (entity instanceof Doughnut) {
                 win();
-            }
+            } else if (entity instanceof Cloud)
             die();
         }
     }

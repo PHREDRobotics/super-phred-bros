@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Vector2;
 import com.superphred.Constants;
+import com.superphred.entities.Donut;
 import com.superphred.entities.Doughnut;
 import com.superphred.entities.Entity;
 import com.superphred.entities.Gear;
@@ -76,6 +77,10 @@ public class Level {
                     }
                     case DOUGHNUT_SPAWN -> {
                         entities.add(new Doughnut(new Vector2(x, y)));
+                    }
+
+                    case DONUT_SPAWN ->{
+                        entities.add(new Donut(new Vector2(x,y)));
                     }
                     default -> {}
                 }

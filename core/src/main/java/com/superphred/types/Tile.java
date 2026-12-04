@@ -5,11 +5,12 @@ public enum Tile {
     BORDER(true),
     STONE(true),
     DIRT(true),
-    CLOUD(true),
     GRASS(true),
     PLAYER_SPAWN(false),
     GEAR_SPAWN(false),
-    DOUGHNUT_SPAWN(false);
+    DOUGHNUT_SPAWN(false),
+    CLOUD_SPAWN(false),
+    DONUT_SPAWN(false);
     
 
     public final boolean isSolid;
