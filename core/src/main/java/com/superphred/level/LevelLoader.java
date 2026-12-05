@@ -36,7 +36,7 @@ public class LevelLoader {
                     case '|' -> Tile.BORDER;
                     case '#' -> Tile.STONE;
                     case '%' -> Tile.DIRT;
-                    case 'c' -> Tile.CLOUD_SPAWN;
+                    case 'c' -> Tile.CLOUD;
                     case 'G' -> Tile.GRASS;
                     case 'p' -> Tile.PLAYER_SPAWN;
                     case 'g' -> Tile.GEAR_SPAWN;

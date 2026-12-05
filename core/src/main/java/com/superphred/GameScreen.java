@@ -16,6 +16,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.superphred.entities.Cloud;
 import com.superphred.entities.Doughnut;
 import com.superphred.entities.Entity;
+import com.superphred.entities.Gear;
 import com.superphred.entities.Player;
 import com.superphred.level.Level;
 import com.superphred.level.LevelLoader;
@@ -31,7 +32,7 @@ public class GameScreen implements Screen {
     private BitmapFont hudFont;
     private Label deathLabel;
     private int deathCount = 0;
-    
+
     public GameScreen(final SuperPhred game) {
         this.game = game;
         player = new Player();
@@ -43,9 +44,8 @@ public class GameScreen implements Screen {
         hudFont.getData().setScale(2f);
 
         Label.LabelStyle hudStyle = new Label.LabelStyle(
-            hudFont,
-            Color.WHITE
-        );
+                hudFont,
+                Color.WHITE);
         deathLabel = new Label("Safety Violations: 0", hudStyle);
 
         Table table = new Table();
@@ -58,25 +58,24 @@ public class GameScreen implements Screen {
         Gdx.input.setInputProcessor(hudStage);
     }
 
-    @Override 
+    @Override
     public void show() {
         this.level = LevelLoader.loadNextLevel(game.currentLevel).orElseThrow();
-        
+
         player.setPosition(level.getPlayerSpawn());
         entities = level.getEntities();
     }
-    
+
     @Override
-    public void render(float delta) { 
+    public void render(float delta) {
         delta = Math.min(delta, 0.02f);
-        
+
         System.out.println(delta);
 
         input();
         logic(delta);
         draw(delta);
     }
-    
 
     public void input() {
         if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
@@ -86,28 +85,31 @@ public class GameScreen implements Screen {
         } else {
             player.move(0);
         }
-        
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
             player.jump(13f);
         }
-        
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.R)) {
             reset();
         }
     }
-    
+
     public void logic(float delta) {
         collisionHandler.update(entities, level, delta);
         collisionHandler.update(player, level, delta);
-        
+
         for (Entity entity : collisionHandler.doEntityCollisions(player, entities, level)) {
             if (entity instanceof Doughnut) {
                 win();
-            } else if (entity instanceof Cloud)
-            die();
+            } else if (entity instanceof Gear) {
+                die();
+            } else if (entity instanceof Cloud) {
+                level.setTile(deathCount, deathCount, null);
+            }
         }
     }
-    
+
     public void draw(float delta) {
         Gdx.gl.glClearColor(0, 0, 255, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -115,20 +117,19 @@ public class GameScreen implements Screen {
         camera.update();
 
         camera.position.set(
-            player.getPosition().x * Constants.TILE_SIZE,
-            player.getPosition().y * Constants.TILE_SIZE,
-            0
-        );
+                player.getPosition().x * Constants.TILE_SIZE,
+                player.getPosition().y * Constants.TILE_SIZE,
+                0);
 
         game.batch.setProjectionMatrix(camera.combined);
-        
+
         game.batch.begin();
         level.render(game.batch);
         player.render(game.batch);
         for (Entity entity : entities) {
             entity.render(game.batch);
         }
-        
+
         game.batch.end();
 
         hudStage.getViewport().apply();
@@ -147,7 +148,7 @@ public class GameScreen implements Screen {
         game.setScreen(new WinScreen(game));
         dispose();
     }
-    
+
     public void die() {
         deathCount++;
         System.out.println(deathCount);
@@ -158,17 +159,20 @@ public class GameScreen implements Screen {
     @Override
     public void resize(int width, int height) {
         game.viewport.update(width, height);
-	    hudStage.getViewport().update(width, height, true);
+        hudStage.getViewport().update(width, height, true);
     }
 
     @Override
-    public void pause() {}
+    public void pause() {
+    }
 
     @Override
-    public void resume() {}
+    public void resume() {
+    }
 
     @Override
-    public void hide() {}
+    public void hide() {
+    }
 
     @Override
     public void dispose() {

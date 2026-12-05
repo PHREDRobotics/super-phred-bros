@@ -7,3 +7,4 @@ g -> gear spawn
 d -> doughnut spawn
 c -> cloud
 G -> grass
+@ -> fake donut

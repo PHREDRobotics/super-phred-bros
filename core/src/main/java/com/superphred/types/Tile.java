@@ -9,10 +9,9 @@ public enum Tile {
     PLAYER_SPAWN(false),
     GEAR_SPAWN(false),
     DOUGHNUT_SPAWN(false),
-    CLOUD_SPAWN(false),
     DONUT_SPAWN(false),
-    FIRE_SPAWN(false);
-    
+    FIRE_SPAWN(false),
+    CLOUD(true);
 
     public final boolean isSolid;
 

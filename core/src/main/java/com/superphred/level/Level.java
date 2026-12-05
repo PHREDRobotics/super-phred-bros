@@ -21,7 +21,7 @@ public class Level {
     private Texture stoneTexture = new Texture("textures/tiles/stone.png");
     private Texture dirtTexture = new Texture("textures/tiles/dirt.png");
     private Texture grassTexture = new Texture("textures/tiles/grass.png");
-    private Texture cloudTexture = new Texture("textures/tiles/cloud.png");
+    private Texture cloudTexture = new Texture("textures/entities/cloud.png");
 
     private Tile[][] tiles;
     
@@ -82,6 +82,7 @@ public class Level {
 
                     case DONUT_SPAWN ->{
                         entities.add(new Donut(new Vector2(x,y)));
+                    }
                     case FIRE_SPAWN -> {
                         entities.add(new Fire(new Vector2(x, y)));
                     }
@@ -98,6 +99,10 @@ public class Level {
             return Tile.AIR; // Out of bounds, treat as air
         }
         return tiles[y][x];
+    }
+
+    public void setTile(int x, int y, Tile tile){
+        tiles[y][x]=tile;
     }
     
     public String getName() {
